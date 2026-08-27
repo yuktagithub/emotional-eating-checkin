@@ -31,10 +31,10 @@ body {
 
 .header {
     text-align: center;
-    padding: 25px 10px 20px;
+    padding: 25px 10px 25px;
 }
 
-/* CURA BRAND */
+/* ================= CURA BRAND ================= */
 
 .cura-brand {
     display: flex;
@@ -44,11 +44,11 @@ body {
     margin-bottom: 32px;
 }
 
-/* CURA LOGO */
+/* YOUR LOGO FILE */
 
 .cura-logo {
-    width: 78px;
-    height: 78px;
+    width: 82px;
+    height: 82px;
     object-fit: contain;
     display: block;
 }
@@ -56,24 +56,25 @@ body {
 /* BRAND TEXT */
 
 .cura-brand-text {
-    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-/* CURA + BY HARSHA ON ONE LINE */
+/* CURA BY HARSHA - ONE LINE */
 
 .cura-name {
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 1px;
     color: #344b38;
-    display: inline;
+    white-space: nowrap;
 }
 
 .cura-by {
     font-size: 28px;
     font-weight: 500;
     color: #667466;
-    display: inline;
     margin-left: 7px;
 }
 
@@ -83,10 +84,11 @@ body {
     font-size: 10px;
     letter-spacing: 2px;
     color: #7d9677;
-    margin-top: 7px;
+    margin-top: 5px;
+    white-space: nowrap;
 }
 
-/* TOOL TITLE */
+/* ================= TOOL TITLE ================= */
 
 .tool-title {
     font-size: 34px;
@@ -111,6 +113,24 @@ body {
 .subtitle {
     font-size: 17px;
     color: #667466;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: #e2e8df;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: #7d9677;
+    width: 9%;
+    transition: width 0.3s ease;
 }
 
 /* ================= CARD ================= */
@@ -139,6 +159,8 @@ p {
     margin-bottom: 15px;
 }
 
+/* ================= NOTE ================= */
+
 .note {
     background: #edf3e9;
     border-radius: 15px;
@@ -153,24 +175,6 @@ p {
     background: #f7f9f5;
     border-radius: 8px;
     font-style: italic;
-}
-
-/* ================= PROGRESS ================= */
-
-.progress-container {
-    width: 100%;
-    height: 8px;
-    background: #e2e8df;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-    background: #7d9677;
-    width: 9%;
-    transition: width 0.3s ease;
 }
 
 /* ================= STEPS ================= */
@@ -294,7 +298,7 @@ button:hover {
     color: white;
 }
 
-/* ================= RADIO CHOICES ================= */
+/* ================= RADIO ================= */
 
 .choice {
     display: block;
@@ -325,7 +329,7 @@ button:hover {
     margin-top: 25px;
 }
 
-/* ================= FINAL SCREEN ================= */
+/* ================= FINAL ================= */
 
 .final-message {
     text-align: center;
@@ -335,11 +339,6 @@ button:hover {
     background: #70886d;
     color: white;
     margin-top: 20px;
-}
-
-.small {
-    font-size: 14px;
-    color: #788277;
 }
 
 footer {
@@ -363,26 +362,26 @@ footer {
     }
 
     .cura-brand {
-        gap: 12px;
+        gap: 10px;
         margin-bottom: 25px;
     }
 
     .cura-logo {
-        width: 65px;
-        height: 65px;
+        width: 62px;
+        height: 62px;
     }
 
-    .cura-name {
-        font-size: 22px;
+    .cura-name,
+    .cura-by {
+        font-size: 21px;
     }
 
     .cura-by {
-        font-size: 22px;
-        margin-left: 5px;
+        margin-left: 4px;
     }
 
     .cura-tagline {
-        font-size: 8px;
+        font-size: 7px;
         letter-spacing: 1.5px;
     }
 
@@ -404,34 +403,6 @@ footer {
         background: white;
         padding-top: 10px;
     }
-
-}
-
-/* ================= VERY SMALL SCREENS ================= */
-
-@media (max-width: 400px) {
-
-    .cura-brand {
-        gap: 9px;
-    }
-
-    .cura-logo {
-        width: 55px;
-        height: 55px;
-    }
-
-    .cura-name {
-        font-size: 19px;
-    }
-
-    .cura-by {
-        font-size: 19px;
-    }
-
-    .cura-tagline {
-        font-size: 7px;
-    }
-
 }
 
 </style>
@@ -447,12 +418,14 @@ footer {
 
     <div class="cura-brand">
 
+        <!-- CURA LOGO -->
         <img
-            src="./cura.logo.png"
-            alt="CURA by Harsha"
-            class="cura.logo"
+            src="cura.logo.png"
+            alt="CURA Logo"
+            class="cura-logo"
         >
 
+        <!-- CURA BY HARSHA -->
         <div class="cura-brand-text">
 
             <div>
@@ -618,7 +591,6 @@ footer {
         Select every emotion that feels true.
     </p>
 
-
     <h3>😴 Low energy</h3>
 
     <div class="checkbox-group">
@@ -649,7 +621,6 @@ footer {
         </label>
 
     </div>
-
 
     <h3>🌧️ Sadness</h3>
 
@@ -687,7 +658,6 @@ footer {
 
     </div>
 
-
     <h3>🌪️ Anxiety</h3>
 
     <div class="checkbox-group">
@@ -719,7 +689,6 @@ footer {
 
     </div>
 
-
     <h3>🔥 Anger</h3>
 
     <div class="checkbox-group">
@@ -750,7 +719,6 @@ footer {
         </label>
 
     </div>
-
 
     <h3>✨ Other</h3>
 
@@ -824,7 +792,6 @@ footer {
         Read the list slowly.
     </p>
 
-
     <h3>🧍 Physical needs</h3>
 
     <div class="checkbox-group">
@@ -860,7 +827,6 @@ footer {
         </label>
 
     </div>
-
 
     <h3>🫶 Emotional needs</h3>
 
@@ -898,7 +864,6 @@ footer {
 
     </div>
 
-
     <h3>🫂 Relational needs</h3>
 
     <div class="checkbox-group">
@@ -934,7 +899,6 @@ footer {
         </label>
 
     </div>
-
 
     <h3>🌱 Personal needs</h3>
 
@@ -1016,7 +980,6 @@ footer {
     <p>
         Choose one small action.
     </p>
-
 
     <label class="checkbox-item">
         <input type="checkbox" value="Drink water">
@@ -1102,7 +1065,6 @@ footer {
         After checking in, what feels most supportive?
     </p>
 
-
     <label class="choice">
 
         <input
@@ -1114,7 +1076,6 @@ footer {
         I am physically hungry and will eat.
 
     </label>
-
 
     <label class="choice">
 
@@ -1128,7 +1089,6 @@ footer {
 
     </label>
 
-
     <label class="choice">
 
         <input
@@ -1140,7 +1100,6 @@ footer {
         I am not hungry and will meet my emotional need first.
 
     </label>
-
 
     <label class="choice">
 
@@ -1246,7 +1205,6 @@ footer {
 
     </button>
 
-
     <button
         class="next-btn"
         id="nextBtn"
@@ -1257,7 +1215,6 @@ footer {
     </button>
 
 </div>
-
 
 </div>
 
@@ -1303,19 +1260,16 @@ function showStep(index) {
 
     });
 
-
     const percentage =
         ((index + 1) / steps.length) * 100;
 
     progress.style.width =
         percentage + "%";
 
-
     backBtn.style.visibility =
         index === 0
         ? "hidden"
         : "visible";
-
 
     if (index === steps.length - 1) {
 
@@ -1326,7 +1280,6 @@ function showStep(index) {
         nextBtn.style.display = "block";
 
     }
-
 
     window.scrollTo({
         top: 0,
@@ -1418,7 +1371,6 @@ function restart() {
 
     currentStep = 0;
 
-
     document
         .querySelectorAll(
             "input[type='checkbox']"
@@ -1426,7 +1378,6 @@ function restart() {
         .forEach(
             box => box.checked = false
         );
-
 
     document
         .querySelectorAll(
@@ -1436,7 +1387,6 @@ function restart() {
             radio => radio.checked = false
         );
 
-
     document
         .querySelectorAll(
             "textarea, input[type='text']"
@@ -1444,7 +1394,6 @@ function restart() {
         .forEach(
             input => input.value = ""
         );
-
 
     hunger.value = 5;
 
@@ -1454,7 +1403,6 @@ function restart() {
 
     hungerDescription.textContent =
         descriptions[5];
-
 
     showStep(0);
 
