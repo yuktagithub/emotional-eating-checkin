@@ -38,6 +38,62 @@
         text-align: center;
         padding: 30px 10px;
     }
+   .cura-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.cura-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.cura-brand-text {
+    text-align: left;
+}
+
+.cura-name {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #344b38;
+}
+
+.cura-by {
+    font-size: 15px;
+    color: #667466;
+    margin-top: -3px;
+}
+
+.cura-tagline {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #7d9677;
+    margin-top: 6px;
+}
+
+.tool-title {
+    font-size: 34px;
+    color: #344b38;
+    margin-bottom: 2px;
+}
+
+.tool-subtitle {
+    font-size: 21px;
+    font-weight: 500;
+    color: #667466;
+    margin-bottom: 25px;
+}
+
+.intro-title {
+    font-size: 19px;
+    color: #526052;
+    margin-bottom: 5px;
+}
 
     .header .leaf {
         font-size: 42px;
@@ -296,12 +352,42 @@
 <div class="container">
 
     <div class="header">
-        <div class="leaf">🌿</div>
-        <h1>You don't have to "fix" this instantly.</h1>
-        <p class="subtitle">
-            A gentle check-in before you reach for food.
-        </p>
+
+    <div class="cura-brand">
+
+        <img
+            src="cura-logo.png"
+            alt="CURA Logo"
+            class="cura-logo"
+        >
+
+        <div class="cura-brand-text">
+            <div class="cura-name">CURA</div>
+            <div class="cura-by">by Harsha</div>
+            <div class="cura-tagline">HEAL . GROW . CONNECT</div>
+        </div>
+
     </div>
+
+    <div class="leaf">🌿</div>
+
+    <h1 class="tool-title">
+        Food or Feeling?
+    </h1>
+
+    <h2 class="tool-subtitle">
+        Gentle Check-In
+    </h2>
+
+    <p class="intro-title">
+        You don't have to "fix" this instantly.
+    </p>
+
+    <p class="subtitle">
+        A gentle check-in before you reach for food.
+    </p>
+
+</div>
 
     <div class="progress-container">
         <div class="progress" id="progress"></div>
