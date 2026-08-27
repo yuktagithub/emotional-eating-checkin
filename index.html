@@ -35,46 +35,31 @@ body {
 }
 
 .cura-brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
+    text-align: center;
     margin-bottom: 32px;
-}
-
-.cura-logo {
-    width: 78px;
-    height: 78px;
-    object-fit: contain;
-}
-
-.cura-brand-text {
-    text-align: left;
 }
 
 .cura-name {
     font-size: 28px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 1px;
     color: #344b38;
+    display: inline;
 }
 
 .cura-by {
-    font-size: 15px;
+    font-size: 28px;
+    font-weight: 500;
     color: #667466;
-    margin-top: -3px;
+    display: inline;
+    margin-left: 7px;
 }
 
 .cura-tagline {
     font-size: 10px;
     letter-spacing: 2px;
     color: #7d9677;
-    margin-top: 6px;
-}
-
-.leaf {
-    font-size: 38px;
-    margin-bottom: 8px;
+    margin-top: 7px;
 }
 
 .tool-title {
@@ -351,22 +336,12 @@ footer {
         border-radius: 18px;
     }
 
-    .cura-brand {
-        gap: 12px;
-        margin-bottom: 25px;
-    }
-
-    .cura-logo {
-        width: 65px;
-        height: 65px;
-    }
-
     .cura-name {
         font-size: 24px;
     }
 
     .cura-by {
-        font-size: 13px;
+        font-size: 24px;
     }
 
     .cura-tagline {
@@ -407,32 +382,15 @@ footer {
 
     <div class="cura-brand">
 
-        <img
-            src="cura-logo.png"
-            alt="CURA by Harsha"
-            class="cura-logo"
-        >
-
-        <div class="cura-brand-text">
-
-            <div class="cura-name">
-                CURA
-            </div>
-
-            <div class="cura-by">
-                by Harsha
-            </div>
-
-            <div class="cura-tagline">
-                HEAL . GROW . CONNECT
-            </div>
-
+        <div>
+            <span class="cura-name">CURA</span>
+            <span class="cura-by">by Harsha</span>
         </div>
 
-    </div>
+        <div class="cura-tagline">
+            HEAL . GROW . CONNECT
+        </div>
 
-    <div class="leaf">
-        🌿
     </div>
 
     <h1 class="tool-title">
@@ -1164,7 +1122,7 @@ footer {
 
     <div class="final-message">
 
-        <div class="leaf">
+        <div style="font-size:38px; margin-bottom:8px;">
             💛
         </div>
 
@@ -1230,7 +1188,7 @@ footer {
 
 <footer>
 
-    🌿 A gentle space for awareness, not perfection.<br>
+    A gentle space for awareness, not perfection.<br>
     <strong>CURA by Harsha</strong> · HEAL . GROW . CONNECT
 
 </footer>
@@ -1433,4 +1391,3 @@ showStep(0);
 
 </body>
 </html>
-```
