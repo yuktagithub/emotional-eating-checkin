@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emotional Eating Check-In</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f5f7f2;
+        color: #354236;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 850px;
+        margin: auto;
+        padding: 30px 20px 60px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 24px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        margin-top: 25px;
+    }
+
+    .header {
+        text-align: center;
+        padding: 30px 10px;
+    }
+
+    .header .leaf {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-size: 32px;
+        color: #344b38;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: 25px;
+        color: #344b38;
+        margin-bottom: 15px;
+    }
+
+    h3 {
+        margin-top: 25px;
+        margin-bottom: 10px;
+        color: #506552;
+    }
+
+    p {
+        margin-bottom: 15px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+        color: #667466;
+    }
+
+    .note {
+        background: #edf3e9;
+        border-radius: 15px;
+        padding: 18px;
+        margin: 20px 0;
+    }
+
+    .quote {
+        border-left: 4px solid #9aae8c;
+        padding: 12px 18px;
+        margin: 20px 0;
+        background: #f7f9f5;
+        border-radius: 8px;
+        font-style: italic;
+    }
+
+    .progress-container {
+        width: 100%;
+        height: 8px;
+        background: #e2e8df;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .progress {
+        height: 100%;
+        background: #7d9677;
+        width: 11%;
+        transition: width 0.3s ease;
+    }
+
+    .step {
+        display: none;
+    }
+
+    .step.active {
+        display: block;
+    }
+
+    textarea,
+    input[type="text"] {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #d5ddd1;
+        border-radius: 12px;
+        margin-top: 8px;
+        font-family: inherit;
+        font-size: 15px;
+        resize: vertical;
+        background: #fbfcfa;
+    }
+
+    textarea {
+        min-height: 100px;
+    }
+
+    textarea:focus,
+    input:focus {
+        outline: none;
+        border-color: #91a88b;
+        box-shadow: 0 0 0 3px rgba(145,168,139,0.15);
+    }
+
+    .checkbox-group {
+        margin: 15px 0;
+    }
+
+    .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 0;
+        cursor: pointer;
+    }
+
+    .checkbox-item input {
+        width: 18px;
+        height: 18px;
+        accent-color: #708a6d;
+    }
+
+    .hunger-number {
+        text-align: center;
+        font-size: 45px;
+        font-weight: 600;
+        color: #657d61;
+        margin: 15px 0;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        accent-color: #789372;
+        cursor: pointer;
+    }
+
+    .range-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #7a8478;
+    }
+
+    .hunger-description {
+        text-align: center;
+        margin-top: 15px;
+        color: #657064;
+        font-weight: 500;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        gap: 15px;
+    }
+
+    button {
+        border: none;
+        border-radius: 14px;
+        padding: 13px 25px;
+        font-size: 16px;
+        cursor: pointer;
+        font-family: inherit;
+        transition: 0.2s;
+    }
+
+    .back-btn {
+        background: #edf0eb;
+        color: #526052;
+    }
+
+    .next-btn,
+    .finish-btn {
+        background: #6f886b;
+        color: white;
+    }
+
+    button:hover {
+        transform: translateY(-1px);
+        opacity: 0.92;
+    }
+
+    .choice {
+        display: block;
+        padding: 15px;
+        border: 1px solid #dce3d9;
+        border-radius: 13px;
+        margin: 12px 0;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .choice:hover {
+        background: #f5f8f3;
+    }
+
+    .choice input {
+        margin-right: 10px;
+        accent-color: #708a6d;
+    }
+
+    .reflection {
+        text-align: center;
+        padding: 25px;
+        background: #eef4eb;
+        border-radius: 18px;
+        margin-top: 25px;
+    }
+
+    .final-message {
+        text-align: center;
+    }
+
+    .restart {
+        background: #70886d;
+        color: white;
+        margin-top: 20px;
+    }
+
+    .small {
+        font-size: 14px;
+        color: #788277;
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 30px;
+        color: #899287;
+        font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 15px 12px 40px;
+        }
+
+        .card {
+            padding: 24px 20px;
+            border-radius: 18px;
+        }
+
+        h1 {
+            font-size: 27px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        .buttons {
+            position: sticky;
+            bottom: 10px;
+            background: white;
+            padding-top: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="leaf">🌿</div>
+        <h1>You don't have to "fix" this instantly.</h1>
+        <p class="subtitle">
+            A gentle check-in before you reach for food.
+        </p>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="card">
+
+        <!-- STEP 1 -->
+        <section class="step active">
+
+            <h2>🌿 Before you begin</h2>
+
+            <div class="note">
+                Take 2–3 minutes before eating and explore what may be
+                happening beneath the craving.
+            </div>
+
+            <div class="quote">
+                🌱 You're not doing anything wrong. You're learning what you need.
+            </div>
+
+            <p>
+                This isn't about judging your eating or forcing yourself
+                not to eat.
+            </p>
+
+            <p>
+                It's simply a moment to pause, notice and understand.
+            </p>
+
+        </section>
+
+
+        <!-- STEP 2 -->
+        <section class="step">
+
+            <h2>🌬️ Step 1: Pause</h2>
+
+            <p>
+                Before taking the first bite, pause.
+            </p>
+
+            <p>
+                Take three slow breaths.
+            </p>
+
+            <p><strong>Ask:</strong> What is happening inside me right now?</p>
+
+            <textarea
+                id="pauseNotes"
+                placeholder="Write anything you're noticing..."
+            ></textarea>
+
+        </section>
+
+
+        <!-- STEP 3 -->
+        <section class="step">
+
+            <h2>🍽️ Step 2: Hunger check</h2>
+
+            <p>
+                Rate your physical hunger.
+            </p>
+
+            <div class="hunger-number" id="hungerNumber">5</div>
+
+            <input
+                type="range"
+                min="1"
+                max="10"
+                value="5"
+                id="hunger"
+            >
+
+            <div class="range-labels">
+                <span>1 — Completely full</span>
+                <span>10 — Starving</span>
+            </div>
+
+            <p class="hunger-description" id="hungerDescription">
+                Ready to eat
+            </p>
+
+            <div class="note">
+                <strong>My hunger level:</strong>
+                <span id="hungerDisplay">5</span> / 10
+            </div>
+
+        </section>
+
+
+        <!-- STEP 4 -->
+        <section class="step">
+
+            <h2>🫂 Step 3: What am I feeling?</h2>
+
+            <p>
+                Select every emotion that feels true.
+            </p>
+
+            <h3>😴 Low energy</h3>
+
+            <div class="checkbox-group">
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Tired">
+                    Tired
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Drained">
+                    Drained
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Exhausted">
+                    Exhausted
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Burnt out">
+                    Burnt out
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Unmotivated">
+                    Unmotivated
+                </label>
+            </div>
+
+
+            <h3>🌧️ Sadness</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Lonely">
+                    Lonely
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Rejected">
+                    Rejected
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Hurt">
+                    Hurt
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Disappointed">
+                    Disappointed
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Grief">
+                    Grief
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Unseen">
+                    Unseen
+                </label>
+
+            </div>
+
+
+            <h3>🌪️ Anxiety</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Worried">
+                    Worried
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Overwhelmed">
+                    Overwhelmed
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Uncertain">
+                    Uncertain
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Restless">
+                    Restless
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Nervous">
+                    Nervous
+                </label>
+
+            </div>
+
+
+            <h3>🔥 Anger</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Frustrated">
+                    Frustrated
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Irritated">
+                    Irritated
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Resentful">
+                    Resentful
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Angry">
+                    Angry
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Powerless">
+                    Powerless
+                </label>
+
+            </div>
+
+
+            <h3>✨ Other</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Happy">
+                    Happy
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Excited">
+                    Excited
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Celebratory">
+                    Celebratory
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Relaxed">
+                    Relaxed
+                </label>
+
+            </div>
+
+            <input
+                type="text"
+                placeholder="Other emotion..."
+                id="otherEmotion"
+            >
+
+        </section>
+
+
+        <!-- STEP 5 -->
+        <section class="step">
+
+            <h2>🧠 Step 4: What happened just before the craving?</h2>
+
+            <p>
+                What was the trigger?
+            </p>
+
+            <div class="note">
+                Examples: difficult conversation, criticism, long workday,
+                feeling ignored, social media comparison, boredom,
+                conflict, stress, being alone.
+            </div>
+
+            <textarea
+                id="trigger"
+                placeholder="My trigger..."
+            ></textarea>
+
+        </section>
+
+
+        <!-- STEP 6 -->
+        <section class="step">
+
+            <h2>💛 Step 5: The need underneath</h2>
+
+            <p>
+                Food cravings can sometimes point toward unmet needs.
+                Read the list slowly.
+            </p>
+
+            <h3>🧍 Physical needs</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Sleep">
+                    Sleep
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Rest">
+                    Rest
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Water">
+                    Water
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Nourishing food">
+                    Nourishing food
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Movement">
+                    Movement
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Fresh air">
+                    Fresh air
+                </label>
+
+            </div>
+
+
+            <h3>🫶 Emotional needs</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Comfort">
+                    Comfort
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Safety">
+                    Safety
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Validation">
+                    Validation
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Encouragement">
+                    Encouragement
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Self-compassion">
+                    Self-compassion
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Permission to slow down">
+                    Permission to slow down
+                </label>
+
+            </div>
+
+
+            <h3>🫂 Relational needs</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Connection">
+                    Connection
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Understanding">
+                    Understanding
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Affection">
+                    Affection
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="A conversation">
+                    A conversation
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Support">
+                    Support
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="To feel seen">
+                    To feel seen
+                </label>
+
+            </div>
+
+
+            <h3>🌱 Personal needs</h3>
+
+            <div class="checkbox-group">
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Fun">
+                    Fun
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Creativity">
+                    Creativity
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Space">
+                    Space
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Freedom">
+                    Freedom
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Boundaries">
+                    Boundaries
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Quiet">
+                    Quiet
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Time alone">
+                    Time alone
+                </label>
+
+                <label class="checkbox-item">
+                    <input type="checkbox" value="Purpose">
+                    Purpose
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- STEP 7 -->
+        <section class="step">
+
+            <h2>🧩 Step 6: Complete the sentence</h2>
+
+            <div class="reflection">
+
+                <h3>Maybe what I am really hungry for is…</h3>
+
+                <textarea
+                    id="realNeed"
+                    placeholder="Maybe I am really hungry for..."
+                ></textarea>
+
+            </div>
+
+        </section>
+
+
+        <!-- STEP 8 -->
+        <section class="step">
+
+            <h2>✅ Step 7: What would help right now?</h2>
+
+            <p>
+                Choose one small action.
+            </p>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Drink water">
+                Drink water
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Eat a meal">
+                Eat a meal
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Take a walk">
+                Take a walk
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Stretch">
+                Stretch
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Journal">
+                Journal
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Cry">
+                Cry
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Call someone">
+                Call someone
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Rest">
+                Rest
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Listen to music">
+                Listen to music
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Sit quietly">
+                Sit quietly
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Step outside">
+                Step outside
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Take a break">
+                Take a break
+            </label>
+
+            <label class="checkbox-item">
+                <input type="checkbox" value="Practice deep breathing">
+                Practice deep breathing
+            </label>
+
+            <input
+                type="text"
+                placeholder="Other..."
+                id="otherAction"
+            >
+
+        </section>
+
+
+        <!-- STEP 9 -->
+        <section class="step">
+
+            <h2>🌿 Step 8: Conscious choice</h2>
+
+            <p>
+                After checking in, what feels most supportive?
+            </p>
+
+            <label class="choice">
+                <input type="radio" name="choice">
+                I am physically hungry and will eat.
+            </label>
+
+            <label class="choice">
+                <input type="radio" name="choice">
+                I need both food and emotional care.
+            </label>
+
+            <label class="choice">
+                <input type="radio" name="choice">
+                I am not hungry and will meet my emotional need first.
+            </label>
+
+            <label class="choice">
+                <input type="radio" name="choice">
+                I need more time to understand what I am feeling.
+            </label>
+
+        </section>
+
+
+        <!-- STEP 10 -->
+        <section class="step">
+
+            <h2>🌱 Reflection</h2>
+
+            <div class="reflection">
+
+                <p>
+                    There is nothing wrong with emotional eating.
+                    Every behavior makes sense when we understand
+                    the need beneath it.
+                </p>
+
+                <p>
+                    The goal is not perfection.
+                    The goal is awareness.
+                </p>
+
+                <p>
+                    Before asking <strong>"What should I eat?"</strong>,
+                    try asking:
+                </p>
+
+                <h2>What do I need?</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- STEP 11 -->
+        <section class="step">
+
+            <div class="final-message">
+
+                <div class="leaf" style="font-size:50px;">💛</div>
+
+                <h2>Thank you for checking in with yourself.</h2>
+
+                <p>
+                    Even a small moment of awareness matters.
+                </p>
+
+                <p>
+                    You are allowed to take your time with yourself.
+                </p>
+
+                <div class="note">
+                    Your responses are kept in this browser only.
+                    Nothing is submitted or stored on a server.
+                </div>
+
+                <button
+                    class="restart"
+                    onclick="restart()"
+                >
+                    Start another check-in
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <div class="buttons">
+
+            <button
+                class="back-btn"
+                id="backBtn"
+                onclick="previousStep()"
+            >
+                ← Back
+            </button>
+
+            <button
+                class="next-btn"
+                id="nextBtn"
+                onclick="nextStep()"
+            >
+                Continue →
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        🌿 A gentle space for awareness, not perfection.
+    </footer>
+
+</div>
+
+
+<script>
+
+let currentStep = 0;
+
+const steps = document.querySelectorAll(".step");
+const progress = document.getElementById("progress");
+
+const backBtn = document.getElementById("backBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function showStep(index) {
+
+    steps.forEach((step, i) => {
+
+        step.classList.toggle(
+            "active",
+            i === index
+        );
+
+    });
+
+    const percentage =
+        ((index + 1) / steps.length) * 100;
+
+    progress.style.width = percentage + "%";
+
+    backBtn.style.visibility =
+        index === 0 ? "hidden" : "visible";
+
+    if (index === steps.length - 1) {
+
+        nextBtn.style.display = "none";
+
+    } else {
+
+        nextBtn.style.display = "block";
+
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function nextStep() {
+
+    if (currentStep < steps.length - 1) {
+
+        currentStep++;
+
+        showStep(currentStep);
+
+    }
+}
+
+
+function previousStep() {
+
+    if (currentStep > 0) {
+
+        currentStep--;
+
+        showStep(currentStep);
+
+    }
+}
+
+
+/* Hunger slider */
+
+const hunger =
+    document.getElementById("hunger");
+
+const hungerNumber =
+    document.getElementById("hungerNumber");
+
+const hungerDisplay =
+    document.getElementById("hungerDisplay");
+
+const hungerDescription =
+    document.getElementById("hungerDescription");
+
+
+const descriptions = {
+
+    1: "Completely full",
+    2: "Not hungry",
+    3: "Slightly hungry",
+    4: "Beginning to feel hunger",
+    5: "Ready to eat",
+    6: "Moderately hungry",
+    7: "Quite hungry",
+    8: "Very hungry",
+    9: "Extremely hungry",
+    10: "Starving / uncomfortably hungry"
+
+};
+
+
+hunger.addEventListener("input", function() {
+
+    const value = this.value;
+
+    hungerNumber.textContent = value;
+
+    hungerDisplay.textContent = value;
+
+    hungerDescription.textContent =
+        descriptions[value];
+
+});
+
+
+/* Restart */
+
+function restart() {
+
+    currentStep = 0;
+
+    document
+        .querySelectorAll("input[type='checkbox']")
+        .forEach(box => box.checked = false);
+
+    document
+        .querySelectorAll("input[type='radio']")
+        .forEach(radio => radio.checked = false);
+
+    document
+        .querySelectorAll("textarea, input[type='text']")
+        .forEach(input => input.value = "");
+
+    hunger.value = 5;
+
+    hungerNumber.textContent = 5;
+
+    hungerDisplay.textContent = 5;
+
+    hungerDescription.textContent =
+        descriptions[5];
+
+    showStep(0);
+}
+
+
+showStep(0);
+
+</script>
+
+</body>
+</html>
